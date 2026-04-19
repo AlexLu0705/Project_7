@@ -1,0 +1,427 @@
+m255
+K4
+z2
+!s11f vlog 2020.1 2020.02, Feb 28 2020
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+dC:/Users/dersh/School/ECE 552/Project_5
+vadder
+Z0 !s110 1776486099
+!i10b 1
+!s100 1[:m4_z_[l89]lzdR?kd<1
+Z1 !s11b Dg1SIo80bB@j0V0VzS_@n1
+IY3=FZYlE>E3amIK_LAKzY2
+Z2 VDg1SIo80bB@j0V0VzS_@n1
+Z3 dC:/Users/dersh/School/ECE 552/Project_6
+Z4 w1773758241
+8C:/Users/dersh/School/ECE 552/Project_6/rtl/adder.v
+FC:/Users/dersh/School/ECE 552/Project_6/rtl/adder.v
+!i122 80
+L0 4 19
+Z5 OV;L;2020.1;71
+r1
+!s85 0
+31
+Z6 !s108 1776486099.000000
+!s107 C:/Users/dersh/School/ECE 552/Project_6/rtl/adder.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/rtl/adder.v|
+!i113 1
+Z7 o-work work
+Z8 tCvgOpt 0
+vaddress_aligner
+R0
+!i10b 1
+!s100 8<K5R_0kYfD[>_onU8Z==3
+R1
+IRk@>>31zGb_:k:bihL:aE3
+R2
+R3
+w1773986460
+8C:/Users/dersh/School/ECE 552/Project_6/rtl/address_aligner.v
+FC:/Users/dersh/School/ECE 552/Project_6/rtl/address_aligner.v
+!i122 81
+L0 4 49
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/Users/dersh/School/ECE 552/Project_6/rtl/address_aligner.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/rtl/address_aligner.v|
+!i113 1
+R7
+R8
+valu
+R0
+!i10b 1
+!s100 `HDnh[zV1;hV5oh1l`BeO3
+R1
+IC^5e:HnQ<nHaQB6:@YPaC3
+R2
+R3
+R4
+8C:/Users/dersh/School/ECE 552/Project_6/rtl/alu.v
+FC:/Users/dersh/School/ECE 552/Project_6/rtl/alu.v
+!i122 82
+L0 8 187
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/Users/dersh/School/ECE 552/Project_6/rtl/alu.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/rtl/alu.v|
+!i113 1
+R7
+R8
+vbranch_comparator
+R0
+!i10b 1
+!s100 Pg72QGZOHK<P6Yj;ULz>E1
+R1
+IJg3lQAGGdgQ5?2<<nLo^R0
+R2
+R3
+R4
+8C:/Users/dersh/School/ECE 552/Project_6/rtl/branch_comparator.v
+FC:/Users/dersh/School/ECE 552/Project_6/rtl/branch_comparator.v
+!i122 83
+L0 3 17
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/Users/dersh/School/ECE 552/Project_6/rtl/branch_comparator.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/rtl/branch_comparator.v|
+!i113 1
+R7
+R8
+vbranch_control
+R0
+!i10b 1
+!s100 N9=LBF:ZSMU4ZMB:F`;P22
+R1
+IDEoXNAncKURaQXz4kYCiK2
+R2
+R3
+R4
+8C:/Users/dersh/School/ECE 552/Project_6/rtl/branch_control.v
+FC:/Users/dersh/School/ECE 552/Project_6/rtl/branch_control.v
+!i122 84
+L0 4 27
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/Users/dersh/School/ECE 552/Project_6/rtl/branch_control.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/rtl/branch_control.v|
+!i113 1
+R7
+R8
+vcache
+R0
+!i10b 1
+!s100 PVo[dJH956GOM0:B7Hl7`1
+R1
+I@nN10n9l;?5D=?43mNSz?0
+R2
+R3
+Z9 w1775779021
+8C:/Users/dersh/School/ECE 552/Project_6/rtl/cache.v
+FC:/Users/dersh/School/ECE 552/Project_6/rtl/cache.v
+!i122 85
+L0 3 93
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/Users/dersh/School/ECE 552/Project_6/rtl/cache.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/rtl/cache.v|
+!i113 1
+R7
+R8
+vcache_tb
+DXx6 sv_std 3 std 0 22 VYECXdT12H8WgbUP_5Y6:3
+Z10 !s110 1776486100
+!i10b 1
+!s100 ?aOi2BE^ed1EP4n_E8oW82
+R1
+I[d?D?17nZn]R9Y7ekXM`i3
+R2
+S1
+R3
+R9
+8C:/Users/dersh/School/ECE 552/Project_6/tb/cache_tb.sv
+FC:/Users/dersh/School/ECE 552/Project_6/tb/cache_tb.sv
+!i122 96
+L0 1 228
+R5
+r1
+!s85 0
+31
+Z11 !s108 1776486100.000000
+!s107 C:/Users/dersh/School/ECE 552/Project_6/tb/cache_tb.sv|
+!s90 -reportprogress|300|-work|work|-sv|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/tb/cache_tb.sv|
+!i113 1
+o-work work -sv
+R8
+vcontrol_block
+R0
+!i10b 1
+!s100 k]JQ=9WCZWL285ONjXFC;1
+R1
+IIoTBPhF<Mz3[Xg7ORi8_V2
+R2
+R3
+w1773758423
+8C:/Users/dersh/School/ECE 552/Project_6/rtl/control_block.v
+FC:/Users/dersh/School/ECE 552/Project_6/rtl/control_block.v
+!i122 86
+L0 3 74
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/Users/dersh/School/ECE 552/Project_6/rtl/control_block.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/rtl/control_block.v|
+!i113 1
+R7
+R8
+vdata_aligner
+R0
+!i10b 1
+!s100 <RH?4TcAT=KoaCADM@@Z=0
+R1
+IG0Noa0>VN2m2z2W?bFRAM0
+R2
+R3
+w1773986553
+8C:/Users/dersh/School/ECE 552/Project_6/rtl/data_aligner.v
+FC:/Users/dersh/School/ECE 552/Project_6/rtl/data_aligner.v
+!i122 87
+L0 3 39
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/Users/dersh/School/ECE 552/Project_6/rtl/data_aligner.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/rtl/data_aligner.v|
+!i113 1
+R7
+R8
+vforwarding_unit
+R0
+!i10b 1
+!s100 lT9QMgSLH1Zfzj7]5Z9C81
+R1
+ILL352NFb;gLBCUTB0^3l@1
+R2
+R3
+w1775785460
+8C:/Users/dersh/School/ECE 552/Project_6/rtl/forwarding_unit.v
+FC:/Users/dersh/School/ECE 552/Project_6/rtl/forwarding_unit.v
+!i122 88
+L0 3 69
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/Users/dersh/School/ECE 552/Project_6/rtl/forwarding_unit.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/rtl/forwarding_unit.v|
+!i113 1
+R7
+R8
+vhart
+!s110 1776626307
+!i10b 1
+!s100 BFE=600<ngk3X2zWZmeDi1
+R1
+IbKNE6ASWLcU@eaKBLL;Lm1
+R2
+R3
+w1776626303
+8C:/Users/dersh/School/ECE 552/Project_6/rtl/hart.v
+FC:/Users/dersh/School/ECE 552/Project_6/rtl/hart.v
+!i122 102
+L0 3 753
+R5
+r1
+!s85 0
+31
+!s108 1776626307.000000
+!s107 C:/Users/dersh/School/ECE 552/Project_6/rtl/hart.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/rtl/hart.v|
+!i113 1
+R7
+R8
+vhart_tb
+R10
+!i10b 1
+!s100 TSGQ]2Kl7k4?la[2g`U7@1
+R1
+IhlbX8XfN[O7LiDeQ35]XY0
+R2
+R3
+w1776485438
+8C:/Users/dersh/School/ECE 552/Project_6/tb/stall_mem_tb.v
+FC:/Users/dersh/School/ECE 552/Project_6/tb/stall_mem_tb.v
+!i122 97
+L0 2 207
+R5
+r1
+!s85 0
+31
+R11
+!s107 C:/Users/dersh/School/ECE 552/Project_6/tb/stall_mem_tb.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/tb/stall_mem_tb.v|
+!i113 1
+R7
+R8
+vhazard_detection_unit
+R0
+!i10b 1
+!s100 _6QA2Q3T`88gLXLT0eD7I2
+R1
+IA4i<RWmGAYX<YHg:leJX=0
+R2
+R3
+w1776485841
+8C:/Users/dersh/School/ECE 552/Project_6/rtl/hazard_detection_unit.v
+FC:/Users/dersh/School/ECE 552/Project_6/rtl/hazard_detection_unit.v
+!i122 90
+L0 3 19
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/Users/dersh/School/ECE 552/Project_6/rtl/hazard_detection_unit.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/rtl/hazard_detection_unit.v|
+!i113 1
+R7
+R8
+vimm
+R0
+!i10b 1
+!s100 ZQOiDj0`bzI=bkC=eHK?K1
+R1
+I^J`OzXJ:FO4>biOag2i]R0
+R2
+R3
+R4
+8C:/Users/dersh/School/ECE 552/Project_6/rtl/imm.v
+FC:/Users/dersh/School/ECE 552/Project_6/rtl/imm.v
+!i122 91
+L0 6 42
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/Users/dersh/School/ECE 552/Project_6/rtl/imm.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/rtl/imm.v|
+!i113 1
+R7
+R8
+vinstruction_type_decoder
+R0
+!i10b 1
+!s100 VN=jS<PS[b?78UX3=4dTC0
+R1
+ISU:1jH8jA4S5CgWHMA<li0
+R2
+R3
+R4
+8C:/Users/dersh/School/ECE 552/Project_6/rtl/instruction_type_decoder.v
+FC:/Users/dersh/School/ECE 552/Project_6/rtl/instruction_type_decoder.v
+!i122 92
+L0 4 22
+R5
+r1
+!s85 0
+31
+R6
+!s107 C:/Users/dersh/School/ECE 552/Project_6/rtl/instruction_type_decoder.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/rtl/instruction_type_decoder.v|
+!i113 1
+R7
+R8
+vmemory
+R10
+!i10b 1
+!s100 OLG9<oQ6Y2C3D;RRZI_FW1
+R1
+IG0JQBfzan6JBkHFgdl]eX1
+R2
+R3
+w1775785211
+8C:/Users/dersh/School/ECE 552/Project_6/rtl/tb_memory.v
+FC:/Users/dersh/School/ECE 552/Project_6/rtl/tb_memory.v
+!i122 95
+L0 8 141
+R5
+r1
+!s85 0
+31
+R11
+!s107 C:/Users/dersh/School/ECE 552/Project_6/rtl/tb_memory.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/rtl/tb_memory.v|
+!i113 1
+R7
+R8
+vmux
+R10
+!i10b 1
+!s100 9@Teb^Tlb_e3C[X`2Lc4R0
+R1
+IDkJ@J83FJ2f3PaIBNVR@H3
+R2
+R3
+R4
+8C:/Users/dersh/School/ECE 552/Project_6/rtl/mux.v
+FC:/Users/dersh/School/ECE 552/Project_6/rtl/mux.v
+!i122 93
+L0 4 15
+R5
+r1
+!s85 0
+31
+R11
+!s107 C:/Users/dersh/School/ECE 552/Project_6/rtl/mux.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/rtl/mux.v|
+!i113 1
+R7
+R8
+vrf
+R10
+!i10b 1
+!s100 DzP?:L5GZ<PF:7o9MZOhB0
+R1
+I=@ab3:?5QNn9KFVB2I99B3
+R2
+R3
+w1773980021
+8C:/Users/dersh/School/ECE 552/Project_6/rtl/rf.v
+FC:/Users/dersh/School/ECE 552/Project_6/rtl/rf.v
+!i122 94
+L0 8 104
+R5
+r1
+!s85 0
+31
+R11
+!s107 C:/Users/dersh/School/ECE 552/Project_6/rtl/rf.v|
+!s90 -reportprogress|300|-work|work|-stats=none|C:/Users/dersh/School/ECE 552/Project_6/rtl/rf.v|
+!i113 1
+R7
+R8
