@@ -91,7 +91,219 @@ module cache (
     reg [1:0] valid [DEPTH - 1:0];
     reg       lru   [DEPTH - 1:0];
 
-    // Fill in your implementation here.
+    // There are 32 sets, each set can store 2 ways of data. In total there are 64 locations able to be stored in.
+    localparam ST_IDLE         = 3'd0;
+    localparam ST_FILL_REQ     = 3'd1;
+    localparam ST_FILL_WAIT    = 3'd2;
+    localparam ST_WRITE_REQ    = 3'd3;
+
+    reg [2:0] state;
+
+    reg [31:0] miss_addr;
+    reg        miss_is_write;
+    reg [ 3:0] miss_mask;
+    reg [31:0] miss_wdata;
+    reg        victim_way;
+    reg [1:0]  fill_word_idx;
+    reg [31:0] read_data_reg;
+
+    wire [T-1:0] req_tag   = i_req_addr[31:O+S];
+    wire [S-1:0] req_set   = i_req_addr[O+S-1:O];
+    wire [1:0]   req_word  = i_req_addr[O-1:2];
+
+    wire [31:0] line_word0 = datas0[req_set][req_word];
+    wire [31:0] line_word1 = datas1[req_set][req_word];
+    wire        hit0       = valid[req_set][0] && (tags0[req_set] == req_tag);
+    wire        hit1       = valid[req_set][1] && (tags1[req_set] == req_tag);
+    wire        hit        = hit0 || hit1;
+    wire [31:0] hit_rdata  = hit0 ? line_word0 : line_word1;
+
+    wire        req_valid  = i_req_ren || i_req_wen;
+    wire        miss_now   = (state == ST_IDLE) && req_valid && !hit;
+
+    wire [31:0] mask32 = {
+        {8{i_req_mask[3]}},
+        {8{i_req_mask[2]}},
+        {8{i_req_mask[1]}},
+        {8{i_req_mask[0]}}
+    };
+
+    function automatic [31:0] apply_mask;
+        input [31:0] old_word;
+        input [31:0] new_word;
+        input [ 3:0] byte_mask;
+        reg   [31:0] full_mask;
+        begin
+            full_mask = {
+                {8{byte_mask[3]}},
+                {8{byte_mask[2]}},
+                {8{byte_mask[1]}},
+                {8{byte_mask[0]}}
+            };
+            apply_mask = (old_word & ~full_mask) | (new_word & full_mask);
+        end
+    endfunction
+
+    wire [T-1:0] miss_tag  = miss_addr[31:O+S];
+    wire [S-1:0] miss_set  = miss_addr[O+S-1:O];
+    wire [1:0]   miss_word = miss_addr[O-1:2];
+    wire [31:0]  miss_base_addr = {miss_addr[31:O], {O{1'b0}}};
+
+    wire [31:0] fill_addr = miss_base_addr + {28'd0, fill_word_idx, 2'b00};
+
+    wire [31:0] victim_old_word = (victim_way == 1'b0)
+        ? datas0[miss_set][miss_word]
+        : datas1[miss_set][miss_word];
+    wire [31:0] miss_write_word = apply_mask(victim_old_word, miss_wdata, miss_mask);
+
+    assign o_res_rdata = (state == ST_IDLE && i_req_ren && hit) ? hit_rdata : read_data_reg;
+
+    assign o_busy = (state != ST_IDLE) || miss_now;
+
+    assign o_mem_addr = (state == ST_FILL_REQ || state == ST_FILL_WAIT)
+        ? fill_addr
+        : miss_addr;
+
+    assign o_mem_ren = (state == ST_FILL_REQ) && i_mem_ready;
+    assign o_mem_wen = (state == ST_WRITE_REQ) && i_mem_ready;
+    assign o_mem_wdata = miss_write_word;
+
+    integer s;
+    integer widx;
+    always @(posedge i_clk) begin
+        if (i_rst) begin
+            state <= ST_IDLE;
+            miss_addr <= 32'd0;
+            miss_is_write <= 1'b0;
+            miss_mask <= 4'd0;
+            miss_wdata <= 32'd0;
+            victim_way <= 1'b0;
+            fill_word_idx <= 2'd0;
+            read_data_reg <= 32'd0;
+            for (s = 0; s < DEPTH; s = s + 1) begin
+                valid[s] <= 2'b00;
+                lru[s] <= 1'b0;
+                tags0[s] <= {T{1'b0}};
+                tags1[s] <= {T{1'b0}};
+                for (widx = 0; widx < D; widx = widx + 1) begin
+                    datas0[s][widx] <= 32'd0;
+                    datas1[s][widx] <= 32'd0;
+                end
+            end
+        end else begin
+            case (state)
+                ST_IDLE: begin
+                    if (i_req_wen && hit) begin
+                        if (hit0) begin
+                            datas0[req_set][req_word] <= apply_mask(datas0[req_set][req_word], i_req_wdata, i_req_mask);
+                            lru[req_set] <= 1'b1;
+                        end else begin
+                            datas1[req_set][req_word] <= apply_mask(datas1[req_set][req_word], i_req_wdata, i_req_mask);
+                            lru[req_set] <= 1'b0;
+                        end
+                        miss_addr <= i_req_addr;
+                        miss_is_write <= 1'b1;
+                        miss_mask <= i_req_mask;
+                        miss_wdata <= i_req_wdata;
+                        victim_way <= hit1;
+                        state <= ST_WRITE_REQ;
+                    end else if (i_req_ren && hit) begin
+                        read_data_reg <= hit_rdata;
+                        if (hit0) begin
+                            lru[req_set] <= 1'b1;
+                        end else begin
+                            lru[req_set] <= 1'b0;
+                        end
+                    end else if (req_valid && !hit) begin
+                        miss_addr <= i_req_addr;
+                        miss_is_write <= i_req_wen;
+                        miss_mask <= i_req_mask;
+                        miss_wdata <= i_req_wdata;
+
+                        if (!valid[req_set][0]) begin
+                            victim_way <= 1'b0;
+                        end else if (!valid[req_set][1]) begin
+                            victim_way <= 1'b1;
+                        end else begin
+                            victim_way <= lru[req_set];
+                        end
+
+                        fill_word_idx <= 2'd0;
+                        state <= ST_FILL_REQ;
+                    end
+                end
+
+                ST_FILL_REQ: begin
+                    if (i_mem_ready) begin
+                        state <= ST_FILL_WAIT;
+                    end
+                end
+
+                ST_FILL_WAIT: begin
+                    if (i_mem_valid) begin
+                        if (victim_way == 1'b0) begin
+                            datas0[miss_set][fill_word_idx] <= i_mem_rdata;
+                        end else begin
+                            datas1[miss_set][fill_word_idx] <= i_mem_rdata;
+                        end
+
+                        if (fill_word_idx == D - 1) begin
+                            if (victim_way == 1'b0) begin
+                                tags0[miss_set] <= miss_tag;
+                                valid[miss_set][0] <= 1'b1;
+                            end else begin
+                                tags1[miss_set] <= miss_tag;
+                                valid[miss_set][1] <= 1'b1;
+                            end
+
+                            if (miss_is_write) begin
+                                if (victim_way == 1'b0) begin
+                                    datas0[miss_set][miss_word] <= apply_mask(
+                                        (miss_word == fill_word_idx) ? i_mem_rdata : datas0[miss_set][miss_word],
+                                        miss_wdata,
+                                        miss_mask
+                                    );
+                                    lru[miss_set] <= 1'b1;
+                                end else begin
+                                    datas1[miss_set][miss_word] <= apply_mask(
+                                        (miss_word == fill_word_idx) ? i_mem_rdata : datas1[miss_set][miss_word],
+                                        miss_wdata,
+                                        miss_mask
+                                    );
+                                    lru[miss_set] <= 1'b0;
+                                end
+                                state <= ST_WRITE_REQ;
+                            end else begin
+                                read_data_reg <= (miss_word == fill_word_idx)
+                                    ? i_mem_rdata
+                                    : ((victim_way == 1'b0) ? datas0[miss_set][miss_word] : datas1[miss_set][miss_word]);
+                                if (victim_way == 1'b0) begin
+                                    lru[miss_set] <= 1'b1;
+                                end else begin
+                                    lru[miss_set] <= 1'b0;
+                                end
+                                state <= ST_IDLE;
+                            end
+                        end else begin
+                            fill_word_idx <= fill_word_idx + 2'd1;
+                            state <= ST_FILL_REQ;
+                        end
+                    end
+                end
+
+                ST_WRITE_REQ: begin
+                    if (i_mem_ready) begin
+                        state <= ST_IDLE;
+                    end
+                end
+
+                default: begin
+                    state <= ST_IDLE;
+                end
+            endcase
+        end
+    end
 endmodule
 
 `default_nettype wire
+
